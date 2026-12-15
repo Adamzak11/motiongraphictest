@@ -2,3 +2,4 @@ work/*/hf/.hyperframes/
 work/*/hf/node_modules/
 output/.*hf-transaction*/
 output/work-*/
+__pycache__/
