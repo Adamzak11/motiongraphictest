@@ -1,0 +1,83 @@
+<template>
+<style>
+
+:root { --line:rgba(255,255,255,.12); --lime:#FED600; --ink:#F5F7FA; --grey:rgba(245,247,250,.62); --warn:#FF5A4E; }
+
+#root { position:absolute; inset:0; overflow:hidden; background:transparent; color:var(--ink); font-family:'Inter',sans-serif; }
+.s8-board { position:absolute; inset:0; overflow:hidden; background:#05070A; color:var(--ink); }
+.s8-bg { position:absolute; inset:-12%; background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.24), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,150,40,.20), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(96,118,255,.16), transparent 70%),
+  radial-gradient(30% 30% at 40% 10%, rgba(255,255,255,.05), transparent 70%), #05070A; }
+.s8-cam { position:absolute; inset:0; }
+.s8-head { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:0.98; }
+.s8-mono { font-family:'JetBrains Mono',monospace; }
+.s8-lime { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s8-kick { font-family:'Inter',sans-serif; font-weight:700; font-size:32px; letter-spacing:0.02em; color:var(--grey); }
+.s8-glass { background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)) !important; border:1px solid rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.s8-fl { position:absolute; border-radius:30%; display:flex; align-items:center; justify-content:center; color:#FFF3B0;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.s8-btn { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); color:#05070A; border-radius:999px; font-weight:700; box-shadow:0 20px 60px rgba(254,214,0,.30), inset 0 1px 0 rgba(255,255,255,.6); }
+
+.s8-board.light { background:#EEF2F6; --ink:#0B0F14; --grey:rgba(11,15,20,.6); --lime:#B98A00; --line:rgba(11,15,20,.1); }
+.s8-board.light .s8-bg { background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.42), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,170,60,.32), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(120,140,255,.22), transparent 70%), #EEF2F6; }
+.s8-board.light .s8-glass { background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.58)) !important; border:1px solid rgba(255,255,255,.95) !important;
+  box-shadow:0 30px 80px rgba(30,45,70,.14), inset 0 1px 0 #fff !important; }
+.s8-board.light .s8-lime { background:linear-gradient(95deg,#D9A300,#C46A00); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s8-board.light .s8-fl { color:#8A6500; background:linear-gradient(150deg, rgba(255,255,255,.95), rgba(255,255,255,.55)); border:1px solid #fff; box-shadow:0 24px 60px rgba(30,45,70,.16), inset 0 1px 0 #fff; }
+
+#s8-punch { position:absolute; inset:0; }
+#s8-inf { position:absolute; left:660px; top:100px; overflow:visible; }
+#s8-kick { position:absolute; left:0; right:0; top:420px; text-align:center; font:700 44px 'Inter',sans-serif; color:var(--grey); }
+#s8-head { position:absolute; left:0; right:0; top:480px; text-align:center; font-size:196px; }
+#s8-head span, #s8-line span { display:inline-block; }
+#s8-line { position:absolute; left:0; right:0; top:740px; text-align:center; font:700 70px 'Inter',sans-serif; letter-spacing:-0.03em; }
+
+</style>
+<div id="root" data-composition-id="s8-lifetime" data-width="1920" data-height="1080">
+<div id="s8-board" class="s8-board light">
+  <div class="s8-bg"></div>
+
+<div id="s8-cam" class="s8-cam"><div id="s8-punch">
+  <svg id="s8-inf" width="600" height="300" viewBox="0 0 600 300"><defs><linearGradient id="s8-g" x1="0" x2="1"><stop offset="0" stop-color="#E8B400"/><stop offset="1" stop-color="#E07A10"/></linearGradient></defs>
+    <path id="s8-ip" d="M300,150 C240,60 120,40 90,150 C60,260 240,240 300,150 C360,60 540,40 510,150 C480,260 360,240 300,150 Z" fill="none" stroke="url(#s8-g)" stroke-width="34" stroke-linecap="round" stroke-dasharray="1400" stroke-dashoffset="1400"/></svg>
+  <div id="s8-kick"><span id="s8-k1" style="display:inline-block">Pakej ni,</span></div>
+  <div id="s8-head" class="s8-head"><span id="s8-w1" class="s8-lime">Lifetime</span> <span id="s8-w2">Access.</span></div>
+  <div id="s8-line"><span id="s8-l1">Boleh</span> <span id="s8-l2">belajar</span> <span id="s8-l3">sampai</span> <span id="s8-l4" class="s8-lime">faham.</span></div>
+  <div class="s8-fl s8-flk" id="s8-f0" style="left:150px;top:160px;width:140px;height:140px;font-size:58px;filter:blur(8px);z-index:1" data-layout-ignore>∞</div><div class="s8-fl s8-flk" id="s8-f1" style="left:260px;top:760px;width:100px;height:100px;font-size:42px;filter:blur(0px);z-index:40" data-layout-ignore>✦</div><div class="s8-fl s8-flk" id="s8-f2" style="left:1640px;top:140px;width:120px;height:120px;font-size:50px;filter:blur(4px);z-index:1" data-layout-ignore>▶</div><div class="s8-fl s8-flk" id="s8-f3" style="left:1690px;top:700px;width:160px;height:160px;font-size:67px;filter:blur(10px);z-index:1" data-layout-ignore>◎</div><div class="s8-fl s8-flk" id="s8-f4" style="left:1500px;top:930px;width:90px;height:90px;font-size:37px;filter:blur(0px);z-index:40" data-layout-ignore>✓</div>
+</div></div>
+
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".s8-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
+tl.fromTo("#s8-board", { x: -1920 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 0);
+tl.fromTo("#s8-board", { y: 0 }, { y: -1080, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.98);
+
+tl.fromTo("#s8-cam", { scale: 1 }, { scale: 1.04, duration: 4.53, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s8-punch", { scale: 1 }, { scale: 1.035, duration: 0.5, ease: "expo.out", transformOrigin: "50% 55%" }, 1.46);
+tl.fromTo(".s8-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.3);
+tl.fromTo(".s8-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.53, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+
+tl.fromTo("#s8-ip", { attr: { "stroke-dashoffset": 1400 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, 0.4);
+tl.fromTo("#s8-k1", { opacity: 0, y: 20, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.97);
+
+tl.fromTo("#s8-w1", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.44);
+tl.fromTo("#s8-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.85);
+tl.fromTo("#s8-l1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.36);
+tl.fromTo("#s8-l2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.65);
+tl.fromTo("#s8-l3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.04);
+tl.fromTo("#s8-l4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.39);
+
+
+window.__timelines["s8-lifetime"] = tl;
+</script>
+</template>

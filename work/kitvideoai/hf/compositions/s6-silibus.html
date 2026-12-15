@@ -1,0 +1,120 @@
+<template>
+<style>
+
+:root { --line:rgba(255,255,255,.12); --lime:#FED600; --ink:#F5F7FA; --grey:rgba(245,247,250,.62); --warn:#FF5A4E; }
+
+#root { position:absolute; inset:0; overflow:hidden; background:transparent; color:var(--ink); font-family:'Inter',sans-serif; }
+.s6-board { position:absolute; inset:0; overflow:hidden; background:#05070A; color:var(--ink); }
+.s6-bg { position:absolute; inset:-12%; background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.24), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,150,40,.20), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(96,118,255,.16), transparent 70%),
+  radial-gradient(30% 30% at 40% 10%, rgba(255,255,255,.05), transparent 70%), #05070A; }
+.s6-cam { position:absolute; inset:0; }
+.s6-head { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:0.98; }
+.s6-mono { font-family:'JetBrains Mono',monospace; }
+.s6-lime { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s6-kick { font-family:'Inter',sans-serif; font-weight:700; font-size:32px; letter-spacing:0.02em; color:var(--grey); }
+.s6-glass { background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)) !important; border:1px solid rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.s6-fl { position:absolute; border-radius:30%; display:flex; align-items:center; justify-content:center; color:#FFF3B0;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.s6-btn { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); color:#05070A; border-radius:999px; font-weight:700; box-shadow:0 20px 60px rgba(254,214,0,.30), inset 0 1px 0 rgba(255,255,255,.6); }
+
+#s6-win { position:absolute; left:90px; top:110px; width:1740px; height:860px; border-radius:40px; overflow:hidden; }
+#s6-top { height:64px; display:flex; align-items:center; gap:12px; padding:0 26px; border-bottom:1px solid rgba(255,255,255,.1); }
+#s6-top i { width:16px; height:16px; border-radius:50%; }
+#s6-ttl { margin-left:18px; font:700 24px 'Inter',sans-serif; color:rgba(245,247,250,.75); }
+#s6-side { position:absolute; left:0; top:64px; bottom:0; width:330px; padding:26px 18px; background:rgba(0,0,0,.22); border-right:1px solid rgba(255,255,255,.08); }
+#s6-brand { display:flex; align-items:center; gap:14px; margin:0 0 36px 8px; height:96px; }
+#s6-brand img { width:96px; height:96px; border-radius:18px; object-fit:cover; }
+#s6-brand span { font:700 26px/1.15 'Inter',sans-serif; }
+#s6-hl { position:absolute; left:14px; top:176px; width:302px; height:56px; border-radius:16px; background:linear-gradient(95deg, rgba(254,214,0,.32), rgba(255,160,40,.14)); border:1px solid rgba(254,214,0,.5); box-shadow:0 8px 30px rgba(254,214,0,.18); }
+.s6-mi { position:relative; height:64px; line-height:56px; font:700 26px 'Inter',sans-serif; color:rgba(245,247,250,.55); padding:0 18px; white-space:nowrap; }
+#s6-pages { position:absolute; left:380px; top:100px; right:40px; bottom:30px; }
+.s6-pg { position:absolute; inset:0; }
+.s6-h { font:700 64px 'Inter',sans-serif; letter-spacing:-0.045em; }
+.s6-sub { font:700 28px 'Inter',sans-serif; color:rgba(245,247,250,.6); margin:8px 0 22px; }
+.s6-row { display:flex; align-items:flex-start; gap:16px; margin-bottom:14px; position:relative; }
+.s6-rl { width:140px; padding-top:30px; font:700 20px/1.3 'JetBrains Mono',monospace; color:rgba(245,247,250,.55); }
+.s6-rl b { display:block; color:#FED600; font-size:24px; }
+.s6-pt { width:210px; }
+.s6-pt img { width:210px; height:118px; object-fit:cover; display:block; border-radius:14px; border:1px solid rgba(255,255,255,.18); box-shadow:0 14px 30px rgba(0,0,0,.4); }
+.s6-pt span { display:block; font:700 17px/1.25 'Inter',sans-serif; color:rgba(245,247,250,.8); margin-top:8px; height:44px; overflow:hidden; }
+#s6-ph { position:absolute; left:156px; top:120px; width:4px; height:540px; background:#FED600; box-shadow:0 0 18px #FED600; border-radius:2px; }
+
+#s6-cam { perspective:1800px; }
+#s6-punch { position:absolute; inset:0; }
+#s6-mula { display:flex; gap:26px; }
+#s6-eb { width:420px; height:460px; object-fit:cover; border-radius:22px; }
+#s6-pl { width:260px; height:460px; object-fit:cover; object-position:top; border-radius:22px; }
+#s6-banyak { position:absolute; left:1250px; top:860px; font:700 76px 'Inter',sans-serif; letter-spacing:-0.045em; padding:16px 44px; border-radius:999px; z-index:60; }
+
+</style>
+<div id="root" data-composition-id="s6-silibus" data-width="1920" data-height="1080">
+<div id="s6-board" class="s6-board">
+  <div class="s6-bg"></div>
+
+<div id="s6-cam" class="s6-cam"><div id="s6-punch">
+  <div id="s6-win" class="s6-glass">
+    <div id="s6-top"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span id="s6-ttl">Kit Video AI (Beginner)</span></div>
+    <div id="s6-side"><div id="s6-brand"><img src="assets/img/product_box.jpg"><span>Kit Video AI<br>Beginner V2</span></div><div id="s6-hl"></div><div class="s6-mi" id="s6-m0" style="color:#F5F7FA">Mula</div><div class="s6-mi" id="s6-m1">Silibus</div><div class="s6-mi" id="s6-m2">Bonus</div><div class="s6-mi" id="s6-m3">Update</div><div class="s6-mi" id="s6-m4">Group</div></div>
+    <div id="s6-pages"><div class="s6-pg" id="s6-pA">
+        <div class="s6-h">Kit Video AI (Beginner)</div>
+        <div class="s6-sub">E-Book V2 + video panduan step-by-step guna Flow dan ChatGPT.</div>
+        <div id="s6-mula"><img id="s6-eb" src="assets/img/ebook_v2.jpg"><img id="s6-pl" src="assets/img/playlist.jpg"></div>
+      </div><div class="s6-pg" id="s6-pB">
+        <div class="s6-h"><span id="s6-sh" style="display:inline-block">Silibus.</span></div>
+        <div class="s6-sub">9 part video panduan, dari basic ke advance.</div>
+        <div id="s6-rows"><div class="s6-row" id="s6-r0"><div class="s6-rl">TRACK 1<b>BASIC</b></div><div class="s6-pt" id="s6-pt1"><img src="assets/parts/part1.jpg"><span data-layout-ignore>Part 1 · Pengenalan Flow & ChatGPT</span></div><div class="s6-pt" id="s6-pt2"><img src="assets/parts/part2.jpg"><span data-layout-ignore>Part 2 · Teknik 1: Text to Video</span></div><div class="s6-pt" id="s6-pt3"><img src="assets/parts/part3.jpg"><span data-layout-ignore>Part 3 · Teknik 2: Frame to Video</span></div><div class="s6-pt" id="s6-pt4"><img src="assets/parts/part4.jpg"><span data-layout-ignore>Part 4 · Teknik 3: Ingredients</span></div></div><div class="s6-row" id="s6-r1"><div class="s6-rl">TRACK 2<b>ADVANCE</b></div><div class="s6-pt" id="s6-pt5"><img src="assets/parts/part5.jpg"><span data-layout-ignore>Part 5 · Guna muka sendiri</span></div><div class="s6-pt" id="s6-pt6"><img src="assets/parts/part6.jpg"><span data-layout-ignore>Part 6 · Guna produk</span></div><div class="s6-pt" id="s6-pt7"><img src="assets/parts/part7.jpg"><span data-layout-ignore>Part 7 · Muka + produk</span></div><div class="s6-pt" id="s6-pt8"><img src="assets/parts/part8.jpg"><span data-layout-ignore>Part 8 · Kekalkan watak, tempat sama</span></div><div class="s6-pt" id="s6-pt9"><img src="assets/parts/part9.jpg"><span data-layout-ignore>Part 9 · Kekalkan watak, tempat berbeza</span></div></div><div class="s6-row" id="s6-r2"><div class="s6-rl">TRACK 3<b>EDITING</b></div><div class="s6-pt" id="s6-pte"><img src="assets/parts/editing.jpg"><span data-layout-ignore>Gabung scene dalam CapCut</span></div></div></div><div id="s6-ph"></div>
+      </div></div>
+  </div>
+  <div id="s6-banyak" class="s6-glass" data-layout-allow-overlap><span class="s6-lime">Banyak, kan?</span></div>
+  <div class="s6-fl s6-flk" id="s6-f0" style="left:20px;top:30px;width:92px;height:92px;font-size:38px;filter:blur(7px);z-index:1" data-layout-ignore>▶</div><div class="s6-fl s6-flk" id="s6-f1" style="left:1810px;top:40px;width:80px;height:80px;font-size:33px;filter:blur(0px);z-index:40" data-layout-ignore>✦</div><div class="s6-fl s6-flk" id="s6-f2" style="left:30px;top:980px;width:110px;height:110px;font-size:46px;filter:blur(9px);z-index:1" data-layout-ignore>◎</div>
+  <div id="s6-cur" class="s6-cur" data-layout-ignore style="position:absolute;left:0;top:0;width:200px;height:110px;z-index:80">
+  <svg width="40" height="56" viewBox="-2 -2 40 56"><polygon points="0,0 0,44 12,33 21,52 29,48 20,30 36,30" fill="#F7F8F3" stroke="#080B09" stroke-width="2.5"/></svg>
+  <div style="position:absolute;left:30px;top:46px;background:#FED600;color:#05070A;font:700 22px 'Inter',sans-serif;padding:6px 14px;border-radius:10px;white-space:nowrap">Korang</div>
+</div>
+</div></div>
+
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".s6-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
+tl.fromTo("#s6-board", { y: -1080 }, { y: 0, duration: 0.55, ease: "power3.inOut" }, 0);
+
+const MI = (i) => (240 + i * 64);
+const clickMenu = (i, t, pageOut, pageIn) => {
+  tl.to("#s6-cur", { x: 90 + 130, y: 110 + MI(i) + 14, duration: 0.28, ease: "power3.inOut" }, t - 0.28);
+  tl.to("#s6-cur", { scale: 0.85, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.inOut" }, t);
+  tl.to("#s6-hl", { y: i * 64, duration: 0.3, ease: "expo.out" }, t);
+  tl.to("#s6-m" + i, { color: "#F5F7FA", duration: 0.15 }, t);
+  if (pageOut) tl.to(pageOut, { opacity: 0, x: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, t);
+  tl.fromTo(pageIn, { opacity: 0, x: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, t + 0.06);
+};
+
+tl.fromTo("#s6-cam", { scale: 1 }, { scale: 1.035, duration: 3.76, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "70% 60%" }, 3.0);
+tl.fromTo(".s6-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.2);
+tl.fromTo(".s6-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.76, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+
+tl.fromTo("#s6-win", { opacity: 0, rotationY: 18, x: -120, scale: 0.95 }, { opacity: 1, rotationY: 0, x: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+tl.fromTo(".s6-mi", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.04 }, 0.2);
+tl.set("#s6-pB", { opacity: 0 }, 0);
+tl.fromTo("#s6-pA", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.3);
+tl.fromTo("#s6-cur", { x: 1500, y: 1100 }, { x: 900, y: 700, duration: 0.35, ease: "power3.out" }, 0.3);
+clickMenu(1, 0.99, "#s6-pA", "#s6-pB");
+tl.to("#s6-m0", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 0.99);
+tl.fromTo(".s6-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.14 }, 1.1);
+tl.fromTo(".s6-pt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.04 }, 1.15);
+tl.fromTo("#s6-ph", { x: 0, opacity: 0 }, { x: 1100, opacity: 1, duration: 2.6, ease: "none" }, 1.15);
+tl.fromTo("#s6-sh", { opacity: 0.25, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.13);
+tl.to("#s6-cur", { x: 1380, y: 760, duration: 0.6, ease: "power2.inOut" }, 1.6);
+tl.fromTo("#s6-banyak", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.0);
+
+window.__timelines["s6-silibus"] = tl;
+</script>
+</template>

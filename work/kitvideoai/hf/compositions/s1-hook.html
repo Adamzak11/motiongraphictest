@@ -1,0 +1,74 @@
+<template>
+<style>
+
+:root { --line:rgba(255,255,255,.12); --lime:#FED600; --ink:#F5F7FA; --grey:rgba(245,247,250,.62); --warn:#FF5A4E; }
+
+#root { position:absolute; inset:0; overflow:hidden; background:transparent; color:var(--ink); font-family:'Inter',sans-serif; }
+.s1-board { position:absolute; inset:0; overflow:hidden; background:#05070A; color:var(--ink); }
+.s1-bg { position:absolute; inset:-12%; background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.24), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,150,40,.20), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(96,118,255,.16), transparent 70%),
+  radial-gradient(30% 30% at 40% 10%, rgba(255,255,255,.05), transparent 70%), #05070A; }
+.s1-cam { position:absolute; inset:0; }
+.s1-head { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:0.98; }
+.s1-mono { font-family:'JetBrains Mono',monospace; }
+.s1-lime { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s1-kick { font-family:'Inter',sans-serif; font-weight:700; font-size:32px; letter-spacing:0.02em; color:var(--grey); }
+.s1-glass { background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)) !important; border:1px solid rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.s1-fl { position:absolute; border-radius:30%; display:flex; align-items:center; justify-content:center; color:#FFF3B0;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.s1-btn { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); color:#05070A; border-radius:999px; font-weight:700; box-shadow:0 20px 60px rgba(254,214,0,.30), inset 0 1px 0 rgba(255,255,255,.6); }
+
+#s1-punch { position:absolute; inset:0; }
+#s1-prompt { position:absolute; left:410px; top:150px; width:1100px; height:120px; border-radius:60px; display:flex; align-items:center; padding:0 22px; gap:22px; }
+#s1-chip { display:flex; align-items:center; gap:10px; font:700 30px 'Inter',sans-serif; background:rgba(254,214,0,.14); color:#FED600; padding:12px 20px; border-radius:18px; }
+#s1-typewrap { flex:1; overflow:hidden; white-space:nowrap; position:relative; height:46px; }
+#s1-type { position:absolute; left:0; top:0; font:500 34px 'JetBrains Mono',monospace; color:var(--ink); clip-path:inset(0 100% 0 0); }
+#s1-send { width:78px; height:78px; border-radius:50%; background:#FED600; display:flex; align-items:center; justify-content:center; }
+#s1-send i { border-left:24px solid #080B09; border-top:14px solid transparent; border-bottom:14px solid transparent; margin-left:6px; }
+#s1-l1 { position:absolute; left:0; right:0; top:390px; text-align:center; font-size:150px; }
+#s1-l2 { position:absolute; left:0; right:0; top:570px; text-align:center; font-size:200px; }
+#s1-l1 span, #s1-l2 span { display:inline-block; }
+
+</style>
+<div id="root" data-composition-id="s1-hook" data-width="1920" data-height="1080">
+<div id="s1-board" class="s1-board">
+  <div class="s1-bg"></div>
+
+<div id="s1-cam" class="s1-cam"><div id="s1-punch">
+  <div id="s1-prompt" class="s1-glass"><div id="s1-chip">✦ AI</div><div id="s1-typewrap"><div id="s1-type">buat video AI sendiri…</div></div><div id="s1-send"><i></i></div></div>
+  <div id="s1-l1" class="s1-head"><span id="s1-w1">Siapa</span> <span id="s1-w2">nak</span> <span id="s1-w3">belajar</span></div>
+  <div id="s1-l2" class="s1-head"><span id="s1-w4">buat</span> <span id="s1-w5" class="s1-lime">video</span> <span id="s1-w6" class="s1-lime">AI?</span></div>
+  <div class="s1-fl s1-flk" id="s1-f0" style="left:130px;top:120px;width:150px;height:150px;font-size:63px;filter:blur(7px);z-index:1" data-layout-ignore>▶</div><div class="s1-fl s1-flk" id="s1-f1" style="left:210px;top:760px;width:110px;height:110px;font-size:46px;filter:blur(0px);z-index:40" data-layout-ignore>✦</div><div class="s1-fl s1-flk" id="s1-f2" style="left:1640px;top:110px;width:128px;height:128px;font-size:53px;filter:blur(3px);z-index:1" data-layout-ignore>◎</div><div class="s1-fl s1-flk" id="s1-f3" style="left:1700px;top:640px;width:170px;height:170px;font-size:71px;filter:blur(10px);z-index:1" data-layout-ignore>▶</div><div class="s1-fl s1-flk" id="s1-f4" style="left:1540px;top:900px;width:96px;height:96px;font-size:40px;filter:blur(0px);z-index:40" data-layout-ignore>✎</div><div class="s1-fl s1-flk" id="s1-f5" style="left:70px;top:470px;width:90px;height:90px;font-size:37px;filter:blur(11px);z-index:1" data-layout-ignore>AI</div>
+</div></div>
+
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".s1-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
+tl.fromTo("#s1-board", { x: 0 }, { x: -1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.86);
+
+tl.fromTo("#s1-cam", { scale: 1 }, { scale: 1.05, duration: 3.4, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s1-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "50% 62%" }, 2.62);
+tl.fromTo(".s1-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.0);
+tl.fromTo(".s1-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.4, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+
+tl.fromTo("#s1-prompt", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0.0);
+tl.fromTo("#s1-type", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.85, ease: "steps(22)" }, 0.22);
+tl.to("#s1-send", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.12);
+tl.fromTo("#s1-w1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.27);
+tl.fromTo("#s1-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.24);
+tl.fromTo("#s1-w3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.49);
+tl.fromTo("#s1-w4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.98);
+tl.fromTo("#s1-w5", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.28);
+
+tl.fromTo("#s1-w6", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.65);
+
+window.__timelines["s1-hook"] = tl;
+</script>
+</template>

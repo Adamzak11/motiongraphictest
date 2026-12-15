@@ -1,0 +1,100 @@
+<template>
+<style>
+
+:root { --line:rgba(255,255,255,.12); --lime:#FED600; --ink:#F5F7FA; --grey:rgba(245,247,250,.62); --warn:#FF5A4E; }
+
+#root { position:absolute; inset:0; overflow:hidden; background:transparent; color:var(--ink); font-family:'Inter',sans-serif; }
+.s5-board { position:absolute; inset:0; overflow:hidden; background:#05070A; color:var(--ink); }
+.s5-bg { position:absolute; inset:-12%; background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.24), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,150,40,.20), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(96,118,255,.16), transparent 70%),
+  radial-gradient(30% 30% at 40% 10%, rgba(255,255,255,.05), transparent 70%), #05070A; }
+.s5-cam { position:absolute; inset:0; }
+.s5-head { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:0.98; }
+.s5-mono { font-family:'JetBrains Mono',monospace; }
+.s5-lime { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s5-kick { font-family:'Inter',sans-serif; font-weight:700; font-size:32px; letter-spacing:0.02em; color:var(--grey); }
+.s5-glass { background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)) !important; border:1px solid rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.s5-fl { position:absolute; border-radius:30%; display:flex; align-items:center; justify-content:center; color:#FFF3B0;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.s5-btn { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); color:#05070A; border-radius:999px; font-weight:700; box-shadow:0 20px 60px rgba(254,214,0,.30), inset 0 1px 0 rgba(255,255,255,.6); }
+
+.s5-board.light { background:#EEF2F6; --ink:#0B0F14; --grey:rgba(11,15,20,.6); --lime:#B98A00; --line:rgba(11,15,20,.1); }
+.s5-board.light .s5-bg { background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.42), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,170,60,.32), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(120,140,255,.22), transparent 70%), #EEF2F6; }
+.s5-board.light .s5-glass { background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.58)) !important; border:1px solid rgba(255,255,255,.95) !important;
+  box-shadow:0 30px 80px rgba(30,45,70,.14), inset 0 1px 0 #fff !important; }
+.s5-board.light .s5-lime { background:linear-gradient(95deg,#D9A300,#C46A00); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s5-board.light .s5-fl { color:#8A6500; background:linear-gradient(150deg, rgba(255,255,255,.95), rgba(255,255,255,.55)); border:1px solid #fff; box-shadow:0 24px 60px rgba(30,45,70,.16), inset 0 1px 0 #fff; }
+
+#s5-q { position:absolute; left:150px; top:170px; font-size:136px; }
+#s5-r { position:absolute; left:150px; top:330px; font-size:104px; }
+#s5-q span, #s5-r span { display:inline-block; }
+#s5-pill { position:absolute; left:150px; top:540px; display:flex; align-items:center; gap:18px; font:700 54px 'Inter',sans-serif; letter-spacing:-0.02em; padding:24px 44px; }
+#s5-pill i { width:52px; height:52px; border-radius:50%; background:#05070A; color:#FED600; font:700 32px 'Inter',sans-serif; display:flex; align-items:center; justify-content:center; font-style:normal; }
+#s5-sub { position:absolute; left:160px; top:690px; font:700 44px 'Inter',sans-serif; color:var(--grey); }
+#s5-wrap { position:absolute; left:1200px; top:80px; width:430px; perspective:1500px; }
+#s5-phone { width:430px; height:900px; border-radius:60px; padding:14px; }
+#s5-screen { width:100%; height:100%; border-radius:46px; overflow:hidden; position:relative; background:#fff; }
+#s5-screen img { width:100%; display:block; }
+#s5-typing { position:absolute; left:1150px; top:800px; display:flex; gap:10px; padding:22px 26px; border-radius:30px; z-index:30; }
+#s5-typing i { width:16px; height:16px; border-radius:50%; background:#B98A00; }
+#s5-ring { position:absolute; left:1330px; top:900px; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%; border:4px solid #FED600; opacity:0; z-index:70; }
+
+</style>
+<div id="root" data-composition-id="s5-support" data-width="1920" data-height="1080">
+<div id="s5-board" class="s5-board light">
+  <div class="s5-bg"></div>
+
+<div id="s5-cam" class="s5-cam">
+  <div id="s5-q" class="s5-head"><span id="s5-w1">Tak</span> <span id="s5-w2">faham?</span></div>
+  <div id="s5-r" class="s5-head"><span id="s5-w3">Jangan</span> <span id="s5-w4" class="s5-lime">risau.</span></div>
+  <div id="s5-pill" class="s5-btn"><i>✓</i>Group Support</div>
+  <div id="s5-sub"><span id="s5-s1" style="display:inline-block">disediakan sekali.</span></div>
+  <div id="s5-wrap"><div id="s5-phone" class="s5-glass"><div id="s5-screen"><img id="s5-shot" src="assets/img/group_support.jpg"></div></div></div>
+  <div id="s5-typing" class="s5-glass"><i id="s5-d1"></i><i id="s5-d2"></i><i id="s5-d3"></i></div>
+  <div id="s5-ring"></div>
+  <div class="s5-fl s5-flk" id="s5-f0" style="left:1000px;top:120px;width:110px;height:110px;font-size:46px;filter:blur(7px);z-index:1" data-layout-ignore>?</div><div class="s5-fl s5-flk" id="s5-f1" style="left:1730px;top:220px;width:96px;height:96px;font-size:40px;filter:blur(0px);z-index:40" data-layout-ignore>✦</div><div class="s5-fl s5-flk" id="s5-f2" style="left:1760px;top:760px;width:130px;height:130px;font-size:54px;filter:blur(9px);z-index:1" data-layout-ignore>◎</div><div class="s5-fl s5-flk" id="s5-f3" style="left:980px;top:860px;width:84px;height:84px;font-size:35px;filter:blur(0px);z-index:40" data-layout-ignore>✎</div>
+  <div id="s5-cur" class="s5-cur" data-layout-ignore style="position:absolute;left:0;top:0;width:200px;height:110px;z-index:80">
+  <svg width="40" height="56" viewBox="-2 -2 40 56"><polygon points="0,0 0,44 12,33 21,52 29,48 20,30 36,30" fill="#F7F8F3" stroke="#080B09" stroke-width="2.5"/></svg>
+  <div style="position:absolute;left:30px;top:46px;background:#FED600;color:#05070A;font:700 22px 'Inter',sans-serif;padding:6px 14px;border-radius:10px;white-space:nowrap">Korang</div>
+</div>
+</div>
+
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".s5-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
+tl.fromTo("#s5-board", { x: 1920 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 0);
+tl.fromTo("#s5-board", { y: 0 }, { y: 1080, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.82);
+
+tl.fromTo("#s5-cam", { scale: 1 }, { scale: 1.04, duration: 3.37, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo(".s5-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.2);
+tl.fromTo(".s5-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.37, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+
+tl.fromTo("#s5-phone", { opacity: 0, x: 200, rotationY: -26 }, { opacity: 1, x: 0, rotationY: -8, duration: 0.7, ease: "expo.out" }, 0.2);
+tl.fromTo("#s5-shot", { y: 40 }, { y: 0, duration: 2.6, ease: "power1.out" }, 0.2);
+tl.fromTo("#s5-w1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.3);
+tl.fromTo("#s5-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.36);
+tl.fromTo("#s5-w3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.77);
+tl.fromTo("#s5-w4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.96);
+
+tl.fromTo("#s5-pill", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 1.36);
+tl.fromTo("#s5-s1", { opacity: 0, y: 24, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.82);
+
+tl.fromTo("#s5-cur", { x: 1700, y: 1100 }, { x: 1320, y: 890, duration: 0.45, ease: "power3.out" }, 1.45);
+tl.to("#s5-cur", { scale: 0.85, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.95);
+tl.fromTo("#s5-ring", { opacity: 0.9, scale: 0.6 }, { opacity: 0, scale: 1.6, duration: 0.45, ease: "power2.out" }, 1.96);
+tl.fromTo("#s5-typing", { opacity: 0, scale: 0.6, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 2.05);
+["#s5-d1", "#s5-d2", "#s5-d3"].forEach((d, i) => tl.fromTo(d, { y: 0, opacity: 0.4 }, { y: -10, opacity: 1, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.15 + i * 0.1));
+
+window.__timelines["s5-support"] = tl;
+</script>
+</template>

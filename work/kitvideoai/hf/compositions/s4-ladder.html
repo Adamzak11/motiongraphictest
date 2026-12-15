@@ -1,0 +1,83 @@
+<template>
+<style>
+
+:root { --line:rgba(255,255,255,.12); --lime:#FED600; --ink:#F5F7FA; --grey:rgba(245,247,250,.62); --warn:#FF5A4E; }
+
+#root { position:absolute; inset:0; overflow:hidden; background:transparent; color:var(--ink); font-family:'Inter',sans-serif; }
+.s4-board { position:absolute; inset:0; overflow:hidden; background:#05070A; color:var(--ink); }
+.s4-bg { position:absolute; inset:-12%; background:
+  radial-gradient(38% 42% at 18% 82%, rgba(254,214,0,.24), transparent 70%),
+  radial-gradient(36% 40% at 84% 16%, rgba(255,150,40,.20), transparent 70%),
+  radial-gradient(34% 38% at 72% 84%, rgba(96,118,255,.16), transparent 70%),
+  radial-gradient(30% 30% at 40% 10%, rgba(255,255,255,.05), transparent 70%), #05070A; }
+.s4-cam { position:absolute; inset:0; }
+.s4-head { font-family:'Inter',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:0.98; }
+.s4-mono { font-family:'JetBrains Mono',monospace; }
+.s4-lime { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.s4-kick { font-family:'Inter',sans-serif; font-weight:700; font-size:32px; letter-spacing:0.02em; color:var(--grey); }
+.s4-glass { background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)) !important; border:1px solid rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.s4-fl { position:absolute; border-radius:30%; display:flex; align-items:center; justify-content:center; color:#FFF3B0;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.s4-btn { background:linear-gradient(95deg,#FFEB7A 0%,#FED600 45%,#FFB21E 100%); color:#05070A; border-radius:999px; font-weight:700; box-shadow:0 20px 60px rgba(254,214,0,.30), inset 0 1px 0 rgba(255,255,255,.6); }
+
+#s4-punch { position:absolute; inset:0; }
+#s4-head1 { position:absolute; left:130px; top:120px; font-size:84px; }
+#s4-head2 { position:absolute; left:126px; top:214px; font-size:132px; }
+#s4-head1 span { display:inline-block; }
+.s4-chip { position:absolute; left:130px; display:flex; align-items:center; gap:16px; font:700 34px 'Inter',sans-serif; padding:16px 30px; border-radius:999px; }
+.s4-chip b { font:700 28px 'JetBrains Mono',monospace; color:#05070A; background:#FED600; padding:4px 12px; border-radius:10px; }
+#s4-basic { top:430px; } #s4-adv { top:530px; }
+#s4-big { position:absolute; left:1060px; top:60px; font-size:116px; }
+.s4-th { position:absolute; width:280px; height:156px; border-radius:20px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.25); }
+.s4-th img { width:100%; height:100%; object-fit:cover; display:block; }
+#s4-path { position:absolute; inset:0; }
+
+</style>
+<div id="root" data-composition-id="s4-ladder" data-width="1920" data-height="1080">
+<div id="s4-board" class="s4-board">
+  <div class="s4-bg"></div>
+
+<div id="s4-cam" class="s4-cam"><div id="s4-punch">
+  <div id="s4-head1" class="s4-head"><span id="s4-w1">Lengkap</span> <span id="s4-w2">untuk</span></div>
+  <div id="s4-head2" class="s4-head"><span id="s4-w3" class="s4-lime" style="display:inline-block">beginner.</span></div>
+  <div id="s4-basic" class="s4-chip s4-glass"><b>1–4</b>Basic</div>
+  <div id="s4-adv" class="s4-chip s4-glass"><b>5–9</b>Advance</div>
+  <svg id="s4-path" width="1920" height="1080"><polyline id="s4-pl" points="640,908 768,828 896,748 1024,668 1152,588 1280,508 1408,428 1536,348 1664,268" fill="none" stroke="#FED600" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/></svg>
+  <div class="s4-th" id="s4-m1" style="left:500px;top:830px;z-index:10" data-layout-allow-overlap><img src="assets/parts/part1.jpg"></div><div class="s4-th" id="s4-m2" style="left:628px;top:750px;z-index:11" data-layout-allow-overlap><img src="assets/parts/part2.jpg"></div><div class="s4-th" id="s4-m3" style="left:756px;top:670px;z-index:12" data-layout-allow-overlap><img src="assets/parts/part3.jpg"></div><div class="s4-th" id="s4-m4" style="left:884px;top:590px;z-index:13" data-layout-allow-overlap><img src="assets/parts/part4.jpg"></div><div class="s4-th" id="s4-m5" style="left:1012px;top:510px;z-index:14" data-layout-allow-overlap><img src="assets/parts/part5.jpg"></div><div class="s4-th" id="s4-m6" style="left:1140px;top:430px;z-index:15" data-layout-allow-overlap><img src="assets/parts/part6.jpg"></div><div class="s4-th" id="s4-m7" style="left:1268px;top:350px;z-index:16" data-layout-allow-overlap><img src="assets/parts/part7.jpg"></div><div class="s4-th" id="s4-m8" style="left:1396px;top:270px;z-index:17" data-layout-allow-overlap><img src="assets/parts/part8.jpg"></div><div class="s4-th" id="s4-m9" style="left:1524px;top:190px;z-index:18" data-layout-allow-overlap><img src="assets/parts/part9.jpg"></div>
+  <div id="s4-big" class="s4-head s4-lime">ADVANCE.</div>
+  <div class="s4-fl s4-flk" id="s4-f0" style="left:120px;top:820px;width:120px;height:120px;font-size:50px;filter:blur(8px);z-index:1" data-layout-ignore>▶</div><div class="s4-fl s4-flk" id="s4-f1" style="left:360px;top:680px;width:84px;height:84px;font-size:35px;filter:blur(0px);z-index:40" data-layout-ignore>✦</div><div class="s4-fl s4-flk" id="s4-f2" style="left:1760px;top:520px;width:110px;height:110px;font-size:46px;filter:blur(6px);z-index:1" data-layout-ignore>◎</div><div class="s4-fl s4-flk" id="s4-f3" style="left:1700px;top:900px;width:90px;height:90px;font-size:37px;filter:blur(0px);z-index:40" data-layout-ignore>✎</div>
+</div></div>
+
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".s4-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
+tl.fromTo("#s4-board", { x: 0 }, { x: -1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.22);
+
+tl.fromTo("#s4-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.04, x: -30, y: 24, duration: 4.77, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "75% 30%" }, 3.66);
+tl.fromTo(".s4-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.1);
+tl.fromTo(".s4-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.77, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+
+for (let i = 1; i <= 9; i++) {
+  tl.fromTo("#s4-m" + i, { opacity: 0, y: 80, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.08 + (i - 1) * 0.12);
+}
+tl.fromTo("#s4-pl", { attr: { "stroke-dashoffset": 1800 }, opacity: 0 }, { attr: { "stroke-dashoffset": 0 }, opacity: 0.8, duration: 1.3, ease: "power1.inOut" }, 0.15);
+tl.fromTo("#s4-w1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.45);
+tl.fromTo("#s4-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.24);
+
+tl.fromTo("#s4-w3", { opacity: 0, scale: 1.3, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out", transformOrigin: "0% 50%" }, 1.53);
+tl.fromTo("#s4-basic", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.57);
+tl.fromTo(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 2.6);
+tl.to(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)", duration: 0.3 }, 3.55);
+tl.fromTo("#s4-adv", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 3.18);
+tl.fromTo(["#s4-m5", "#s4-m6", "#s4-m7", "#s4-m8", "#s4-m9"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 3.66);
+tl.fromTo("#s4-big", { opacity: 0, scale: 1.5, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.66);
+
+window.__timelines["s4-ladder"] = tl;
+</script>
+</template>
