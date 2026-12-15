@@ -5,7 +5,9 @@ P = pathlib.Path(__file__).parent
 HF = P / "hf"
 SFX = P / "../../input/sfx"
 MUSIC = P / "../../input/music/ES_Dont Funk with Me - Daniel Fridell.mp3"
-OFFSET, UNDER, LENGTH = 44.21, 14.0, 33.5
+OFFSET, UNDER, LENGTH = 44.21, 14.0, 31.3
+import importlib.util as _u
+_spec = _u.spec_from_file_location("cuts", P / "cuts.py"); _c = _u.module_from_spec(_spec); _spec.loader.exec_module(_c)
 # (film time, file, gain dB, max duration)
 CUES = [
     (0.20, "typing_apple_keyboard", -14, 0.85), (1.12, "click_apple_key_press", -8, None),
@@ -13,9 +15,9 @@ CUES = [
     (5.75, "whoosh_fast_airy_zoom", -10, 0.6), (5.98, "impact_cinematic_slam", -3, 1.6), (6.04, "glitch_transition_02", -12, 0.6),
     (6.38, "whoosh_tech_data_09", -5, 1.2), (6.92, "click_apple_mouse", -8, None), (7.56, "click_apple_key_press", -8, None),
     (7.80, "click_apple_mouse", -7, None), (8.18, "whoosh_medium_transition", -9, 1.0),
-    (9.38, "whoosh_fast_airy_zoom", -9, 0.8), (13.06, "impact_stinger_suspense_hit", -4, 1.8),
+    (9.38, "whoosh_fast_airy_zoom", -9, 0.8), (12.96, "impact_stinger_suspense_hit", -4, 1.8),
     (13.58, "whoosh_tech_data_10", -5, 1.2), (15.00, "click_ui_menu_open_08", -12, 0.5), (15.57, "click_apple_mouse", -6, None),
-    (16.40, "whoosh_tech_data_11", -5, 1.2), (17.43, "click_apple_mouse", -5, None), (19.46, "sub_bass_dive_short", -6, None),
+    (16.40, "whoosh_tech_data_11", -5, 1.2), (17.58, "click_apple_mouse", -5, None), (19.66, "sub_bass_dive_short", -6, None),
     (20.99, "impact_cinematic_slam", -9, 1.2), (21.74, "click_apple_mouse", -5, None), (21.80, "whoosh_medium_transition", -12, 0.7),
     (23.26, "boom_dark_low_hit", -5, 2.0),
     (24.52, "whoosh_tech_data_08", -5, 1.2), (26.00, "boom_cinematic_deep", -3, 2.2), (26.02, "sub_bass_dive_50hz", -6, 2.0),
@@ -40,6 +42,7 @@ def dur(path):
 out = HF / "assets" / "sfx"; out.mkdir(parents=True, exist_ok=True)
 tags, ends = [], {}
 for k, (t, name, gain, maxd) in enumerate(CUES):
+    t = round(_c.warp(t), 2)
     src = SFX / f"{name}.mp3"; dst = out / src.name
     if not dst.exists(): shutil.copy(src, dst)
     d = round(min(dur(dst), maxd or 99, LENGTH - t), 2)

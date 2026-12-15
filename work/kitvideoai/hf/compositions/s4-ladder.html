@@ -58,10 +58,10 @@ const tl = gsap.timeline({ paused: true });
 tl.fromTo(".s4-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
 tl.fromTo("#s4-board", { x: 0 }, { x: -1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.22);
 
-tl.fromTo("#s4-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.04, x: -30, y: 24, duration: 4.77, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "75% 30%" }, 3.66);
+tl.fromTo("#s4-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.04, x: -30, y: 24, duration: 4.77, ease: "none", transformOrigin: "50% 50%" }, 0.0);
+tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "75% 30%" }, 3.56);
 tl.fromTo(".s4-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.1);
-tl.fromTo(".s4-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.77, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s4-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.77, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
 for (let i = 1; i <= 9; i++) {
   tl.fromTo("#s4-m" + i, { opacity: 0, y: 80, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.08 + (i - 1) * 0.12);
@@ -75,8 +75,8 @@ tl.fromTo("#s4-basic", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5
 tl.fromTo(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 2.6);
 tl.to(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)", duration: 0.3 }, 3.55);
 tl.fromTo("#s4-adv", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 3.18);
-tl.fromTo(["#s4-m5", "#s4-m6", "#s4-m7", "#s4-m8", "#s4-m9"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 3.66);
-tl.fromTo("#s4-big", { opacity: 0, scale: 1.5, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.66);
+tl.fromTo(["#s4-m5", "#s4-m6", "#s4-m7", "#s4-m8", "#s4-m9"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 3.56);
+tl.fromTo("#s4-big", { opacity: 0, scale: 1.5, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.56);
 
 window.__timelines["s4-ladder"] = tl;
 </script>

@@ -72,11 +72,11 @@ const tl = gsap.timeline({ paused: true });
 tl.fromTo(".s9-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
 tl.fromTo("#s9-board", { y: 1080 }, { y: 0, duration: 0.55, ease: "power3.inOut" }, 0);
 
-tl.fromTo("#s9-cam", { scale: 1 }, { scale: 1.03, duration: 4.96, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s9-cam", { scale: 1 }, { scale: 1.03, duration: 4.96, ease: "none", transformOrigin: "50% 50%" }, 0.0);
 tl.fromTo(".s9-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.2);
-tl.fromTo(".s9-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.96, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s9-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.96, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
-tl.set(["#s9-lg_kit", "#s9-lg_video", "#s9-lg_ai", "#s9-lg_tag", "#s9-lg_us"], { opacity: 0 }, 0);
+tl.set(["#s9-lg_kit", "#s9-lg_video", "#s9-lg_ai", "#s9-lg_tag", "#s9-lg_us"], { opacity: 0 }, 0.0);
 tl.fromTo("#s9-rT", { attr: { width: 0 } }, { attr: { width: 620 }, duration: 0.3, ease: "steps(8)" }, 0.3);
 tl.fromTo("#s9-lg_kit", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.45);
 tl.fromTo("#s9-lg_video", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.55);

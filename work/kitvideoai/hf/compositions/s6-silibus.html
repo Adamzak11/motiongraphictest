@@ -96,24 +96,24 @@ const clickMenu = (i, t, pageOut, pageIn) => {
   tl.fromTo(pageIn, { opacity: 0, x: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, t + 0.06);
 };
 
-tl.fromTo("#s6-cam", { scale: 1 }, { scale: 1.035, duration: 3.76, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "70% 60%" }, 3.0);
+tl.fromTo("#s6-cam", { scale: 1 }, { scale: 1.035, duration: 3.76, ease: "none", transformOrigin: "50% 50%" }, 0.0);
+tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "70% 60%" }, 2.97);
 tl.fromTo(".s6-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.2);
-tl.fromTo(".s6-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.76, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s6-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.76, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
 tl.fromTo("#s6-win", { opacity: 0, rotationY: 18, x: -120, scale: 0.95 }, { opacity: 1, rotationY: 0, x: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.1);
 tl.fromTo(".s6-mi", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.04 }, 0.2);
-tl.set("#s6-pB", { opacity: 0 }, 0);
+tl.set("#s6-pB", { opacity: 0 }, 0.0);
 tl.fromTo("#s6-pA", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.3);
-tl.fromTo("#s6-cur", { x: 1500, y: 1100 }, { x: 900, y: 700, duration: 0.35, ease: "power3.out" }, 0.3);
-clickMenu(1, 0.99, "#s6-pA", "#s6-pB");
-tl.to("#s6-m0", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 0.99);
-tl.fromTo(".s6-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.14 }, 1.1);
-tl.fromTo(".s6-pt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.04 }, 1.15);
-tl.fromTo("#s6-ph", { x: 0, opacity: 0 }, { x: 1100, opacity: 1, duration: 2.6, ease: "none" }, 1.15);
-tl.fromTo("#s6-sh", { opacity: 0.25, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.13);
-tl.to("#s6-cur", { x: 1380, y: 760, duration: 0.6, ease: "power2.inOut" }, 1.6);
-tl.fromTo("#s6-banyak", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.0);
+tl.fromTo("#s6-cur", { x: 1500, y: 1100 }, { x: 900, y: 700, duration: 0.3, ease: "power3.out" }, 0.3);
+clickMenu(1, 0.91, "#s6-pA", "#s6-pB");
+tl.to("#s6-m0", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 0.91);
+tl.fromTo(".s6-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.14 }, 1.02);
+tl.fromTo(".s6-pt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.04 }, 1.07);
+tl.fromTo("#s6-ph", { x: 0, opacity: 0 }, { x: 1100, opacity: 1, duration: 2.4, ease: "none" }, 1.07);
+tl.fromTo("#s6-sh", { opacity: 0.25, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 1.9);
+tl.to("#s6-cur", { x: 1380, y: 760, duration: 0.6, ease: "power2.inOut" }, 1.37);
+tl.fromTo("#s6-banyak", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 2.97);
 
 window.__timelines["s6-silibus"] = tl;
 </script>

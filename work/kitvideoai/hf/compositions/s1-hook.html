@@ -51,23 +51,23 @@
 <script>
 const tl = gsap.timeline({ paused: true });
 tl.fromTo(".s1-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
-tl.fromTo("#s1-board", { x: 0 }, { x: -1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.86);
+tl.fromTo("#s1-board", { x: 0 }, { x: -1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.41);
 
-tl.fromTo("#s1-cam", { scale: 1 }, { scale: 1.05, duration: 3.4, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s1-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "50% 62%" }, 2.62);
+tl.fromTo("#s1-cam", { scale: 1 }, { scale: 1.05, duration: 3.4, ease: "none", transformOrigin: "50% 50%" }, 0.0);
+tl.fromTo("#s1-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "50% 62%" }, 2.17);
 tl.fromTo(".s1-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.0);
-tl.fromTo(".s1-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.4, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s1-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 3.4, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
 tl.fromTo("#s1-prompt", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0.0);
-tl.fromTo("#s1-type", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.85, ease: "steps(22)" }, 0.22);
-tl.to("#s1-send", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.12);
-tl.fromTo("#s1-w1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.27);
-tl.fromTo("#s1-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.24);
-tl.fromTo("#s1-w3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.49);
-tl.fromTo("#s1-w4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.98);
-tl.fromTo("#s1-w5", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.28);
+tl.fromTo("#s1-type", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.85, ease: "steps(22)" }, 0.1);
+tl.to("#s1-send", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 0.67);
+tl.fromTo("#s1-w1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.1);
+tl.fromTo("#s1-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.79);
+tl.fromTo("#s1-w3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.04);
+tl.fromTo("#s1-w4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.53);
+tl.fromTo("#s1-w5", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.83);
 
-tl.fromTo("#s1-w6", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.65);
+tl.fromTo("#s1-w6", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.2);
 
 window.__timelines["s1-hook"] = tl;
 </script>

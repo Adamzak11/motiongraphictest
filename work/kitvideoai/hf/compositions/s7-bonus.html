@@ -95,7 +95,7 @@
 <script>
 const tl = gsap.timeline({ paused: true });
 tl.fromTo(".s7-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
-tl.fromTo("#s7-board", { x: 0 }, { x: 1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.36);
+tl.fromTo("#s7-board", { x: 0 }, { x: 1920, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.0);
 
 const MI = (i) => (240 + i * 64);
 const clickMenu = (i, t, pageOut, pageIn) => {
@@ -107,14 +107,14 @@ const clickMenu = (i, t, pageOut, pageIn) => {
   tl.fromTo(pageIn, { opacity: 0, x: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, t + 0.06);
 };
 
-tl.fromTo("#s7-cam", { scale: 1.035 }, { scale: 1.0, duration: 4.91, ease: "none", transformOrigin: "50% 50%" }, 0);
+tl.fromTo("#s7-cam", { scale: 1.035 }, { scale: 1.0, duration: 4.91, ease: "none", transformOrigin: "50% 50%" }, 0.0);
 tl.fromTo("#s7-punch", { scale: 1 }, { scale: 1.025, duration: 0.45, ease: "expo.out", transformOrigin: "75% 15%" }, 0.79);
 tl.to("#s7-punch", { scale: 1, duration: 0.6, ease: "expo.inOut" }, 1.4);
 tl.fromTo(".s7-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.0);
-tl.fromTo(".s7-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.91, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s7-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.91, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
-tl.set("#s7-pC", { opacity: 0 }, 0);
-tl.set("#s7-hl", { y: 1 * 64 }, 0);
+tl.set("#s7-pC", { opacity: 0 }, 0.0);
+tl.set("#s7-hl", { y: 1 * 64 }, 0.0);
 tl.fromTo("#s7-cur", { x: 1380, y: 760 }, { x: 1100, y: 640, duration: 0.6, ease: "power2.inOut" }, 0.0);
 // highlight sweeps Part 1 -> 9 while the counter rolls to 9
 const HL = [[622, 350], [848, 350], [1074, 350], [1300, 350], [622, 534], [848, 534], [1074, 534], [1300, 534], [1526, 534]];
@@ -131,8 +131,8 @@ tl.to("#s7-m1", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 1.54);
 tl.fromTo(".s7-bc", { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out", stagger: 0.08 }, 1.62);
 tl.to("#s7-cur", { x: 1500, y: 860, duration: 0.5, ease: "power2.inOut" }, 1.75);
 tl.fromTo("#s7-vchip", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 2.26);
-tl.fromTo("#s7-upd", { opacity: 0, scale: 0.5, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.06);
-tl.to("#s7-cur", { opacity: 0, duration: 0.3 }, 3.2);
+tl.fromTo("#s7-upd", { opacity: 0, scale: 0.5, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 2.7);
+tl.to("#s7-cur", { opacity: 0, duration: 0.3 }, 2.84);
 
 window.__timelines["s7-bonus"] = tl;
 </script>

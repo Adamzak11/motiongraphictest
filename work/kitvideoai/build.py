@@ -7,6 +7,7 @@ Writes hf/index.html + hf/compositions/*.html.
 """
 import json
 import pathlib
+import re
 
 HERE = pathlib.Path(__file__).parent
 HF = HERE / "hf"
@@ -58,9 +59,26 @@ CURSOR = """<div id="__S-cur" class="__S-cur" data-layout-ignore style="position
 
 T_SLIDE = 0.55
 ORDER = ["s1-hook", "s2-pening", "s3-kit", "s4-ladder", "s5-support", "s6-silibus", "s7-bonus", "s8-lifetime", "s9-cta"]
-START = {"s1-hook": 0.0, "s2-pening": 2.86, "s3-kit": 6.44, "s4-ladder": 9.40, "s5-support": 13.62,
-         "s6-silibus": 16.44, "s7-bonus": 20.20, "s8-lifetime": 24.56, "s9-cta": 28.54}
-TOTAL = 33.5
+# Scene starts on the ORIGINAL VO's word times; the silent gaps listed in CUTS were then cut out of the VO
+# (hf/assets/audio/vo.mp3), so every time is passed through warp(): starts, scene-local anchors and SFX cues.
+START_ORIG = {"s1-hook": 0.0, "s2-pening": 2.86, "s3-kit": 6.44, "s4-ladder": 9.40, "s5-support": 13.62,
+              "s6-silibus": 16.44, "s7-bonus": 20.20, "s8-lifetime": 24.56, "s9-cta": 28.54}
+CUTS = [(0.10, 0.45), (16.85, 0.23), (22.78, 0.36), (25.16, 0.15)]  # (original time, seconds removed)
+
+
+def warp(t):
+    out = t
+    for cs, ln in CUTS:
+        if t >= cs + ln:
+            out -= ln
+        elif t > cs:
+            out -= t - cs
+    return out
+
+
+START = {sid: round(warp(t), 2) for sid, t in START_ORIG.items()}
+VO_LEN = 29.9
+TOTAL = 31.3  # VO ends 29.66; the end card holds ~1.6 s more over the music fade
 DUR = {sid: round((START[ORDER[i + 1]] if i + 1 < len(ORDER) else TOTAL) - START[sid], 2) for i, sid in enumerate(ORDER)}
 LIGHT = {"s2-pening", "s5-support", "s8-lifetime"}
 SLIDES = {("s1-hook", "s2-pening"): "left", ("s2-pening", "s3-kit"): "up", ("s4-ladder", "s5-support"): "left",
@@ -68,7 +86,17 @@ SLIDES = {("s1-hook", "s2-pening"): "left", ("s2-pening", "s3-kit"): "up", ("s4-
 OFF = {"left": ("x", 1920), "right": ("x", -1920), "up": ("y", 1080), "down": ("y", -1080)}
 
 
+def warp_js(sid, js):
+    """Move every timeline position in a scene by the VO cuts that fall inside that scene."""
+    t0 = START_ORIG[sid]
+    wl = lambda t: round(warp(t0 + t) - warp(t0), 2)
+    js = re.sub(r"\}, (\d+(?:\.\d+)?)\);", lambda m: f"}}, {wl(float(m.group(1)))});", js)
+    js = re.sub(r"clickMenu\((\d), (\d+(?:\.\d+)?),", lambda m: f"clickMenu({m.group(1)}, {wl(float(m.group(2)))},", js)
+    return js
+
+
 def scene(sid, css, html, js):
+    js = warp_js(sid, js)
     p = sid.split("-")[0]
     i = ORDER.index(sid)
     tin = SLIDES.get((ORDER[i - 1], sid)) if i > 0 else None
@@ -326,7 +354,7 @@ scene("s4-ladder", """
 </div></div>
 """, """
 tl.fromTo("#s4-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.04, x: -30, y: 24, duration: 4.77, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "75% 30%" }, 3.66);
+tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "75% 30%" }, 3.56);
 """ + floats_js("s4", 0.1, 4.77) + """
 for (let i = 1; i <= 9; i++) {
   tl.fromTo("#s4-m" + i, { opacity: 0, y: 80, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.08 + (i - 1) * 0.12);
@@ -338,8 +366,8 @@ tl.fromTo("#s4-basic", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5
 tl.fromTo(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 2.6);
 tl.to(["#s4-m1", "#s4-m2", "#s4-m3", "#s4-m4"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)", duration: 0.3 }, 3.55);
 tl.fromTo("#s4-adv", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 3.18);
-tl.fromTo(["#s4-m5", "#s4-m6", "#s4-m7", "#s4-m8", "#s4-m9"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 3.66);
-tl.fromTo("#s4-big", { opacity: 0, scale: 1.5, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.66);
+tl.fromTo(["#s4-m5", "#s4-m6", "#s4-m7", "#s4-m8", "#s4-m9"], { boxShadow: "0 30px 70px rgba(0,0,0,.55)" }, { boxShadow: "0 0 0 4px rgba(254,214,0,1), 0 0 50px rgba(254,214,0,.4)", duration: 0.25, stagger: 0.05 }, 3.56);
+tl.fromTo("#s4-big", { opacity: 0, scale: 1.5, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.56);
 """)
 
 # ================================================================ s5 support (13.62 – 16.44) light
@@ -478,21 +506,21 @@ scene("s6-silibus", win_css("s6") + """
 </div></div>
 """, menu_click_js("s6") + """
 tl.fromTo("#s6-cam", { scale: 1 }, { scale: 1.035, duration: 3.76, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "70% 60%" }, 3.0);
+tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "expo.out", transformOrigin: "70% 60%" }, 3.2);
 """ + floats_js("s6", 0.2, 3.76) + """
 tl.fromTo("#s6-win", { opacity: 0, rotationY: 18, x: -120, scale: 0.95 }, { opacity: 1, rotationY: 0, x: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.1);
 tl.fromTo(".s6-mi", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.04 }, 0.2);
 tl.set("#s6-pB", { opacity: 0 }, 0);
 tl.fromTo("#s6-pA", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.3);
-tl.fromTo("#s6-cur", { x: 1500, y: 1100 }, { x: 900, y: 700, duration: 0.35, ease: "power3.out" }, 0.3);
-clickMenu(1, 0.99, "#s6-pA", "#s6-pB");
-tl.to("#s6-m0", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 0.99);
-tl.fromTo(".s6-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.14 }, 1.1);
-tl.fromTo(".s6-pt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.04 }, 1.15);
-tl.fromTo("#s6-ph", { x: 0, opacity: 0 }, { x: 1100, opacity: 1, duration: 2.6, ease: "none" }, 1.15);
+tl.fromTo("#s6-cur", { x: 1500, y: 1100 }, { x: 900, y: 700, duration: 0.3, ease: "power3.out" }, 0.3);
+clickMenu(1, 1.14, "#s6-pA", "#s6-pB");
+tl.to("#s6-m0", { color: "rgba(245,247,250,.55)", duration: 0.1 }, 1.14);
+tl.fromTo(".s6-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.14 }, 1.25);
+tl.fromTo(".s6-pt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.04 }, 1.3);
+tl.fromTo("#s6-ph", { x: 0, opacity: 0 }, { x: 1100, opacity: 1, duration: 2.4, ease: "none" }, 1.3);
 tl.fromTo("#s6-sh", { opacity: 0.25, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.13);
 tl.to("#s6-cur", { x: 1380, y: 760, duration: 0.6, ease: "power2.inOut" }, 1.6);
-tl.fromTo("#s6-banyak", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.0);
+tl.fromTo("#s6-banyak", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.2);
 """)
 
 # ---------------------------------------------------------------- s7 bonus (20.20 – 24.56) dark
@@ -659,7 +687,7 @@ root = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
 {chr(10).join(hosts)}
-      <audio id="vo" class="clip" data-start="0" data-duration="32.2" data-track-index="20" data-volume="1" src="assets/audio/vo.mp3"></audio>
+      <audio id="vo" class="clip" data-start="0" data-duration="{VO_LEN}" data-track-index="20" data-volume="1" src="assets/audio/vo.mp3"></audio>
 <!--AUDIO-->
     </div>
     <script>

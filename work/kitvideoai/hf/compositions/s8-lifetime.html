@@ -60,22 +60,22 @@
 const tl = gsap.timeline({ paused: true });
 tl.fromTo(".s8-bg", { x: -60, y: 30, rotation: -3 }, { x: 60, y: -30, rotation: 3, duration: 8, ease: "none" }, 0);
 tl.fromTo("#s8-board", { x: -1920 }, { x: 0, duration: 0.55, ease: "power3.inOut" }, 0);
-tl.fromTo("#s8-board", { y: 0 }, { y: -1080, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.98);
+tl.fromTo("#s8-board", { y: 0 }, { y: -1080, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.83);
 
-tl.fromTo("#s8-cam", { scale: 1 }, { scale: 1.04, duration: 4.53, ease: "none", transformOrigin: "50% 50%" }, 0);
-tl.fromTo("#s8-punch", { scale: 1 }, { scale: 1.035, duration: 0.5, ease: "expo.out", transformOrigin: "50% 55%" }, 1.46);
+tl.fromTo("#s8-cam", { scale: 1 }, { scale: 1.04, duration: 4.53, ease: "none", transformOrigin: "50% 50%" }, 0.0);
+tl.fromTo("#s8-punch", { scale: 1 }, { scale: 1.035, duration: 0.5, ease: "expo.out", transformOrigin: "50% 55%" }, 1.31);
 tl.fromTo(".s8-flk", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.3);
-tl.fromTo(".s8-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.53, ease: "none", stagger: 0.1, immediateRender: false }, 0);
+tl.fromTo(".s8-flk", { y: 30, rotation: -6 }, { y: -50, rotation: 6, duration: 4.53, ease: "none", stagger: 0.1, immediateRender: false }, 0.0);
 
 tl.fromTo("#s8-ip", { attr: { "stroke-dashoffset": 1400 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, 0.4);
-tl.fromTo("#s8-k1", { opacity: 0, y: 20, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.97);
+tl.fromTo("#s8-k1", { opacity: 0, y: 20, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.82);
 
-tl.fromTo("#s8-w1", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.44);
-tl.fromTo("#s8-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.85);
-tl.fromTo("#s8-l1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.36);
-tl.fromTo("#s8-l2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.65);
-tl.fromTo("#s8-l3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.04);
-tl.fromTo("#s8-l4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.39);
+tl.fromTo("#s8-w1", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.29);
+tl.fromTo("#s8-w2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.7);
+tl.fromTo("#s8-l1", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.21);
+tl.fromTo("#s8-l2", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.5);
+tl.fromTo("#s8-l3", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.89);
+tl.fromTo("#s8-l4", { opacity: 0, y: 50, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.24);
 
 
 window.__timelines["s8-lifetime"] = tl;
